@@ -3272,6 +3272,62 @@
       "title": "SWE-Proof informa que las especificaciones verificables por máquina mejoran la resolución de incidencias, mientras la fidelidad de las especificaciones limita las ganancias autónomas",
       "why_it_matters": "El artículo separa la comprobación de una prueba formal de la tarea más difícil de expresar fielmente el comportamiento previsto. La brecha informada sugiere que la verificación formal puede detectar defectos que las pruebas omiten cuando la especificación es adecuada, mientras que un agente que redacta una especificación incompleta puede obtener poca mejora. Esto afecta la evaluación y el diseño de agentes de programación, pero no demuestra que los agentes generales puedan producir de forma autónoma pruebas y especificaciones correctas en repositorios corrientes."
     },
+    "FCMO-0B30E3FF604C": {
+      "claims": [
+        {
+          "label": "DEMONSTRATED",
+          "text": "Los autores publicaron MatMemBench, un banco secuencial con 22 tareas de predicción de materiales, y MatRecall, un método que guarda episodios de predicciones verificadas para recuperarlos después sin actualizar los pesos del modelo."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "En la secuencia de adaptación en línea del artículo, los autores informan que MatRecall mejoró la mediana del rendimiento por tarea 61.7% frente al modelo Qwen3.8-27B sin memoria y 14.5% frente a RAG estático; superó los modelos especializados de referencia en 11 de 22 tareas."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "En una evaluación con memoria fija, los autores informan que MatRecall superó a RAG estático en 9 de 14 tareas; con evidencia estática, los episodios de tareas fuente relacionadas redujeron el error entre 13.0–54.6% en cuatro comparaciones principales entre tareas."
+        },
+        {
+          "label": "NOT_ESTABLISHED",
+          "text": "El artículo no establece generalización entre modelos base, beneficios en laboratorios prospectivos, memoria de largo plazo bajo cambio de distribución, significación estadística ni reproducción independiente."
+        }
+      ],
+      "contradictory_evidence": [],
+      "evidence_gaps": [
+        {
+          "description": "No se encontró ni realizó una reproducción independiente de las comparaciones informadas en el banco.",
+          "kind": "missing_independent",
+          "state": "open"
+        },
+        {
+          "description": "El estudio usa un modelo base, conjuntos de datos públicos retrospectivos y secuencias cortas; no demuestra utilidad prospectiva en laboratorio ni generalidad entre familias de modelos.",
+          "kind": "other",
+          "state": "open"
+        },
+        {
+          "description": "Las comparaciones son descriptivas y la mayoría de los modelos especializados se ajustan con datos de entrenamiento por tarea; no se compara con un conjunto exhaustivo de los mejores métodos especializados publicados.",
+          "kind": "other",
+          "state": "open"
+        }
+      ],
+      "importance_rationale": "Si estos resultados se generalizan más allá de las tareas retrospectivas evaluadas, reutilizar resultados verificados de predicciones podría hacer más útiles los sistemas de lenguaje en campañas iterativas de materiales. La evidencia procede de un preprint con un único modelo base, comparaciones descriptivas y sin validación prospectiva en laboratorio.",
+      "limitations": [
+        "Todos los experimentos usan un único modelo base y conjuntos de datos públicos retrospectivos, con retroalimentación inmediata y completa.",
+        "Las secuencias incluyen como máximo 48 consultas por tarea y no ponen a prueba el olvido a largo plazo ni cambios importantes en la distribución.",
+        "En 17 tareas, los modelos especializados son modelos supervisados ajustados por tarea y no necesariamente los mejores métodos publicados; el artículo presenta resúmenes descriptivos sin pruebas de hipótesis.",
+        "No se establece retroalimentación prospectiva de laboratorio ni reproducción independiente."
+      ],
+      "relationships": [],
+      "summary": "Los autores presentan MatMemBench, un banco secuencial de 22 tareas de predicción de materiales, y MatRecall, que guarda cada predicción verificada, su evidencia, resultado y error como un episodio recuperable, sin reentrenamiento. En el artículo, un único modelo base Qwen3.8-27B con MatRecall mejoró la mediana del rendimiento 61.7% frente al modelo sin memoria y 14.5% frente a la recuperación estática durante la adaptación en línea; superó las referencias especializadas en 11 de 22 tareas. Después de detener la retroalimentación, superó la recuperación estática en 9 de 14 tareas. Son resultados informados por los autores con conjuntos de datos públicos retrospectivos. El artículo también informa tareas donde la recuperación estática o modelos especializados obtuvieron mejores resultados; no demuestra beneficios prospectivos en laboratorio ni reproducción independiente.",
+      "technical": {
+        "claimed_result": "Los autores informan una mejora mediana del rendimiento por tarea de 61.7% frente a un modelo de lenguaje sin memoria y de 14.5% frente a RAG estático en 22 tareas de adaptación en línea. En la evaluación de retención, MatRecall superó a RAG estático en 9 de 14 tareas. Las ganancias varían según la tarea; la recuperación estática siguió siendo mejor en varias tareas y los modelos geométricos conservaron ventajas en predicciones basadas en coordenadas.",
+        "demonstrated_result": "El artículo y el repositorio público de los autores documentan el banco, el método, los resultados informados por tarea y los datos de evaluación. Esto verifica lo publicado, no una reproducción independiente del rendimiento.",
+        "mechanism": "El método combina la recuperación estática de varias vistas de registros de entrenamiento con memoria episódica de predicciones anteriores. Cada episodio guarda la consulta, las acciones, la evidencia, la predicción, el resultado verificado, el error propio de la tarea y una lección resumida; la predicción actual solo puede usar resultados de consultas anteriores.",
+        "regime": "Un modelo base Qwen3.8-27B con conjuntos de datos públicos retrospectivos; las secuencias de adaptación en línea tuvieron como máximo 48 consultas por tarea. La retención usó 429 consultas nuevas en 14 tareas; la transferencia entre tareas evaluó ocho objetivos. Los resultados son descriptivos.",
+        "strongest_baseline": "El artículo compara con RAG estático, ReAct con RAG estático, ejemplos en contexto de ventana móvil, RAG dinámico de casos y modelos especializados por tarea. La ganancia mediana informada de MatRecall es 14.5% frente a RAG estático y 4.5% frente a RAG dinámico de casos durante la adaptación en línea; el rendimiento depende de la tarea."
+      },
+      "title": "La memoria de predicciones verificadas mejora la predicción de materiales en un banco de 22 tareas",
+      "why_it_matters": "Si los resultados verificados pueden reutilizarse de manera confiable en flujos iterativos de materiales, la memoria episódica podría complementar la recuperación estática y los predictores especializados. Estos resultados pueden influir en decisiones sobre memoria de agentes y evaluación científica, aunque el uso de un solo modelo, datos retrospectivos y muestras pequeñas limita su transferencia a campañas reales de laboratorio."
+    },
     "FCMO-0B5314017C86": {
       "claims": [
         {
