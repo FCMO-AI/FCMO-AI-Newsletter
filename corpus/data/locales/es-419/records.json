@@ -19384,6 +19384,56 @@
       "title": "Autores informan que la compactación frecuente del contexto conserva el rendimiento en las tareas evaluadas de largo horizonte y entrada extensa",
       "why_it_matters": "Los contextos largos pueden elevar el costo de decodificación y encarecer el estado de los agentes. Si los resultados se generalizan, la compactación explícita y la recuperación selectiva podrían cambiar las decisiones sobre arneses de agentes y sistemas de inferencia. La evidencia se limita a tareas, modelos y configuraciones nombrados; algunas tareas pierden precisión, los ahorros son estimaciones y no hay reproducción independiente confirmada."
     },
+    "FCMO-4BBDEC847D7D": {
+      "claims": [
+        {
+          "label": "DEMONSTRATED",
+          "text": "El 2026-11-28, una persona abrió la incidencia 264 de Harbor para informar una discrepancia entre el intérprete de Python y la visibilidad de dependencias en la tarea openssl-selfsigned-cert de Terminal-Bench 2.1, commit 12b7565."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "La persona que abrió la incidencia informa que, sin acceso a la red, un script que importa cryptography instalado pasó 6/6 pruebas con el Python de la imagen de la tarea, pero falló la prueba del verificador bajo uvx (5/6); un script que usa solo la biblioteca estándar pasó 6/6 en ambos entornos. Atribuye la diferencia a que uvx coloca primero en PATH su propio Python aislado."
+        },
+        {
+          "label": "NOT_ESTABLISHED",
+          "text": "La incidencia y esta revisión no establecen una reproducción independiente, un cambio en la puntuación de resultados publicados, un efecto en otras tareas ni la invalidez de todo el benchmark."
+        }
+      ],
+      "contradictory_evidence": [],
+      "evidence_gaps": [
+        {
+          "description": "La comparación de pruebas sin red que reportó la persona autora no se ha reproducido de forma independiente desde el commit fijado de la tarea.",
+          "kind": "reproduction_missing",
+          "state": "open"
+        },
+        {
+          "description": "No se identificó ningún resultado de benchmark afectado ni un impacto en la puntuación.",
+          "kind": "other",
+          "state": "open"
+        }
+      ],
+      "importance_rationale": "Si es cierto, la discrepancia puede afectar la interpretación de una tarea de Terminal-Bench para soluciones que usan una dependencia permitida por sus instrucciones. Es evidencia de evaluación útil y de alcance limitado; no se estableció impacto en la puntuación agregada.",
+      "limitations": [
+        "La matriz de pruebas la reportó la persona autora de la incidencia y no se volvió a ejecutar de manera independiente.",
+        "No se revisó ninguna puntuación publicada del benchmark ni de una tabla de posiciones para medir el impacto.",
+        "La incidencia reportada se limita a una tarea; no demuestra que todo el benchmark sea inválido.",
+        "La página no muestra respuesta del equipo de mantenimiento ni una corrección enlazada."
+      ],
+      "relationships": [],
+      "summary": "Una persona abrió la incidencia 264 de Harbor sobre la tarea openssl-selfsigned-cert en el commit 12b7565 de Terminal-Bench 2.1. El reporte dice que el verificador ejecuta un script con `python` mientras pytest corre bajo uvx, por lo que el script no ve los paquetes de terceros instalados en la imagen de la tarea. La incidencia describe una comparación sin red: un script que importa cryptography instalado pasó 6/6 pruebas con el Python de la imagen, pero falló una de seis bajo uvx; un script que usa solo la biblioteca estándar pasó 6/6. Es el reporte de una persona sobre una sola tarea, no una reproducción independiente ni evidencia de un cambio en resultados publicados.",
+      "technical": {
+        "claimed_result": "La persona autora reporta una comparación sin red con 6/6 frente a 5/6 para un script que importa cryptography instalado, al usar el Python de la tarea y uvx, respectivamente; un control de biblioteca estándar pasa en ambos.",
+        "demonstrated_result": "La publicación y el contenido del reporte de incidencia son observables directamente; esta activación no ejecutó su reproducción.",
+        "implementation_status": "La incidencia sigue como pendiente; no se observó respuesta del equipo de mantenimiento, corrección enlazada, persona asignada, rama ni solicitud de cambios.",
+        "mechanism": "La incidencia sostiene que tests/test.sh inicia pytest mediante uvx y tests/test_outputs.py ejecuta el script enviado con `python`, por lo que el PATH de uvx dirige al intérprete aislado de la herramienta.",
+        "novelty": "En esta activación no se estableció que el problema aparezca en otras tareas ni que exista un análisis previo del benchmark completo.",
+        "regime": "Una tarea, openssl-selfsigned-cert, en Terminal-Bench 2.1, commit 12b7565; incidencia abierta el 2026-11-28. Según el reporte, las instrucciones de la tarea no limitan los imports de Python a la biblioteca estándar.",
+        "reproducibility": "La persona autora incluye un procedimiento sin red y un control negativo; falta una reproducción independiente.",
+        "strongest_baseline": "La comparación dentro de la tarea usa las mismas funciones de prueba y la misma imagen, con el intérprete de la tarea, el intérprete de uvx y un control de biblioteca estándar."
+      },
+      "title": "Una incidencia de Terminal-Bench 2.1 reporta incompatibilidad de dependencias en el verificador de una tarea",
+      "why_it_matters": "Si se reproduce el comportamiento reportado, una solución que use una dependencia permitida por las instrucciones de la tarea podría fallar por la ruta del intérprete del verificador, no por su desempeño en la tarea. El alcance es una sola tarea y no se estableció un impacto en resultados publicados ni en otras tareas."
+    },
     "FCMO-4C74A8BB4DFD": {
       "claims": [
         {
@@ -48695,6 +48745,57 @@
       },
       "title": "Unbiased describe Pareto 26.9 como un sistema de inferencia combinado con varios modelos",
       "why_it_matters": "Los productos basados en sistemas pueden cambiar el intercambio de inferencia: en vez de elegir un modelo, coordinan varios y sintetizan sus respuestas. Pareto 26.9 es un ejemplo comercial acotado de ese diseño y publica resultados favorables y desfavorables en una pequeña selección de benchmarks. Sin costos medidos por tarea, evaluación independiente de calidad y detalles más completos sobre la selección, esta versión no demuestra una ventaja general de costo y rendimiento frente a modelos individuales."
+    },
+    "FCMO-C7A955A5F9A5": {
+      "claims": [
+        {
+          "label": "DEMONSTRATED",
+          "text": "NIST publicó SP 2400-801 como un borrador público inicial sobre cómo evaluar los efectos de sistemas de IA desplegados en las personas y las organizaciones."
+        },
+        {
+          "label": "DEMONSTRATED",
+          "text": "El borrador describe sus prácticas propuestas como preliminares y voluntarias; el anuncio de NIST solicita comentarios públicos hasta el 22 de febrero de 2027."
+        },
+        {
+          "label": "DEMONSTRATED",
+          "text": "El borrador cubre objetivos y parámetros de evaluación, diseño de estudios de campo y de laboratorio, muestreo, despliegue de sistemas, pruebas, incertidumbre, divulgación metodológica, resultados nulos o negativos y afirmaciones matizadas."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "NIST afirma que las evaluaciones de mejora pueden orientar decisiones de despliegue y adopción y captar dinámicas humanas y organizacionales del mundo real que quizá no reflejen las pruebas automatizadas."
+        }
+      ],
+      "contradictory_evidence": [],
+      "evidence_gaps": [
+        {
+          "description": "En esta revisión no se encontró evidencia de adopción, finalización, carácter obligatorio ni resultados medidos por el uso de estas prácticas.",
+          "kind": "other",
+          "state": "open"
+        },
+        {
+          "description": "La comparación con NIST AI 800-2 cubrió solo secciones seleccionadas; no se revisaron por completo ambos borradores ni la evidencia citada sobre estudios de mejora.",
+          "kind": "other",
+          "state": "open"
+        }
+      ],
+      "importance_rationale": "Si los evaluadores adoptan estas prácticas preliminares, podrían mejorar la distinción entre cambios reales en productividad u otros resultados y el desempeño en pruebas, lo que influiría en decisiones de despliegue de IA. La consecuencia es notable pero acotada: se trata de un borrador inicial voluntario, no de una regla obligatoria ni de evidencia de que los sistemas hayan producido mejoras.",
+      "limitations": [
+        "El borrador es voluntario, preliminar y está abierto a comentarios; sus recomendaciones no son requisitos obligatorios.",
+        "La justificación de NIST no demuestra que algún sistema de IA haya producido mejoras medidas en productividad u otros resultados.",
+        "Durante esta activación no se revisaron exhaustivamente el borrador ni todas sus fuentes citadas."
+      ],
+      "relationships": [],
+      "summary": "El Centro de NIST para el Avance de la Innovación y los Estándares en Superinteligencia publicó un borrador inicial voluntario de prácticas para evaluar los efectos del despliegue de sistemas de IA en personas y organizaciones, incluida la productividad. Se recibirán comentarios hasta el 22 de febrero de 2027.",
+      "technical": {
+        "claimed_result": "NIST afirma que este proceso puede mejorar la validez, transparencia y reproducibilidad de la evidencia usada en decisiones de despliegue y adopción de IA; el borrador no mide ese beneficio previsto.",
+        "demonstrated_result": "El borrador público y su contenido existen; no se demuestra ningún resultado de despliegue.",
+        "mechanism": "El borrador define la mejora en relación con un escenario contrafactual sin despliegue y propone un proceso por etapas que abarca objetivos, diseño y ejecución de estudios, y análisis e informes.",
+        "regime": "Despliegue de IA con participación humana y resultados organizacionales; principalmente sistemas LLM y productividad en tareas, con ejemplos más amplios.",
+        "reproducibility": "El borrador recomienda transparencia y reproducibilidad, pero aquí no se aplicó ni evaluó de manera independiente.",
+        "strongest_baseline": "Borrador inicial de NIST AI 800-2 (enero de 2026) para pruebas automatizadas; SP 2400-801 aborda resultados de sistemas desplegados con participación humana y métodos de campo o laboratorio fuera de ese alcance más estrecho."
+      },
+      "title": "NIST propone una guía preliminar para medir los efectos reales de la IA más allá de las pruebas automatizadas",
+      "why_it_matters": "Los resultados de pruebas automatizadas no muestran por sí solos qué ocurre cuando las personas y los sistemas de IA trabajan juntos en organizaciones. El borrador de NIST propone un proceso complementario que abarca hipótesis de resultados, estudios de campo y laboratorio, participantes, condiciones de despliegue realistas, incertidumbre e informes matizados. La guía es preliminar y voluntaria, y no demuestra que algún sistema haya mejorado la productividad."
     },
     "FCMO-C7D4385C438B": {
       "claims": [
