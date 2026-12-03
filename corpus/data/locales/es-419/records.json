@@ -13556,6 +13556,49 @@
       "title": "HUMAIN de Arabia Saudita pone en producción cómputo soberano de IA con AMD MI355X, con fases mayores de AMD/Cisco planificadas",
       "why_it_matters": "Es una transición concreta de roadmap a suministro operativo de aceleradores de clase frontera no-NVIDIA dentro de un programa de IA soberana financiado estratégicamente. Amplía el stack de hardware/software disponible para clientes sauditas y regionales, coloca ROCm y redes Cisco en un régimen de nube soberana de producción y diversifica modestamente la dependencia de aceleradores respecto de NVIDIA. La materialidad proviene de quién puede acceder a cómputo avanzado y qué ecosistemas de proveedores pueden sostener IA a escala nacional, no de la historia genérica de inversión. La pregunta abierta es la escala: sin conteos de MW/GPU activos ni utilización, la capacidad actual no debe confundirse con las fases mucho mayores planeadas para 2027/2030."
     },
+    "FCMO-34D32A4EDE0E": {
+      "claims": [
+        {
+          "label": "CLAIMED",
+          "text": "El preprint deriva la atención basada en la regla de Born como una recurrencia lineal exacta O(Td²), con estado autorregresivo de tamaño constante para dimensiones de cabeza fijas. El propio artículo presenta la recurrencia como un caso particular de la atención lineal previa con kernels polinomiales, no como un método nuevo de atención lineal."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "En las pruebas medidas de una sola capa del artículo, la implementación fusionada superó a FlashAttention-2 entre 16k y 32k tokens con dimensión compleja de cabeza d=32; el cruce pasó a 128k con d=64 y no ocurrió hasta 32k con d=128. La atención lineal con compuertas fue más rápida en los regímenes probados."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "Los experimentos de lenguaje con modelos pequeños de los autores encontraron que la calidad dependía de la representación y del olvido. Sus resultados no demuestran que la atención Born sea un reemplazo general de softmax ni que la ventaja de velocidad se traslade a cabezas mayores."
+        }
+      ],
+      "contradictory_evidence": [],
+      "evidence_gaps": [
+        {
+          "description": "No se revisaron ni reprodujeron de forma independiente el código, la equivalencia del operador, los tiempos de rendimiento ni las comparaciones de modelos de lenguaje.",
+          "kind": "missing_independent",
+          "state": "open",
+          "updated_at": "2026-12-03T16:21:52Z"
+        }
+      ],
+      "importance_rationale": "Si las mediciones reportadas se generalizan, una recurrencia exacta de estado constante para un operador de atención con valores complejos podría cambiar las decisiones de inferencia con contextos largos y cabezas pequeñas. El artículo también reporta costos considerables de características y estado, calidad mixta en modelos de lenguaje y ninguna ventaja frente a la atención lineal con compuertas.",
+      "limitations": [
+        "La recurrencia exacta calcula el operador de atención Born del artículo, no softmax; no se ha establecido que iguale o sustituya a softmax con calidad útil en modelos de lenguaje a escala.",
+        "Las mejoras medidas de velocidad corresponden a configuraciones concretas de hardware, precisión, lote, dimensión de características y longitud de secuencia. El estado crece como d²; con cabezas mayores, el cruce se retrasa o desaparece en las pruebas reportadas.",
+        "El preprint informa que la atención lineal con compuertas fue más rápida en sus regímenes probados y que la evidencia de calidad proviene de modelos pequeños, pocas iteraciones de entrenamiento y entre una y tres semillas.",
+        "La lista de nuevas publicaciones de arXiv fecha el envío el 3 de diciembre de 2026, mientras que el encabezado del manuscrito dice 30 de octubre de 2026. Este registro usa la fecha de la lista para el evento y conserva la discrepancia."
+      ],
+      "relationships": [],
+      "summary": "Un preprint de arXiv deriva la atención basada en la regla de Born como una recurrencia exacta O(Td²) mediante una representación de características de matriz de densidad. Así, el estado autorregresivo permanece fijo respecto de la longitud del contexto cuando las dimensiones de cabeza se mantienen constantes. En pruebas seleccionadas con cabezas pequeñas, el artículo reporta menor memoria y decodificación larga más rápida que la atención cuadrática; son mediciones de los autores y no se reprodujeron de forma independiente. Los autores no sostienen que sea un reemplazo general de softmax: la calidad depende de modelos pequeños y de la representación, el costo de estado crece con d² y la atención lineal con compuertas fue más rápida en los regímenes probados.",
+      "technical": {
+        "claimed_result": "En una A100 con d=32, los autores reportan que el prefill fusionado supera a FlashAttention-2 entre 16k y 32k tokens y que la decodificación mantiene estado constante; el cruce pasa a 128k con d=64 y no aparece hasta 32k con d=128. En sus comparaciones, la atención lineal con compuertas sigue siendo más rápida.",
+        "demonstrated_result": "El artículo deriva algebraicamente que las implementaciones lineal y cuadrática calculan el mismo operador de atención Born. Sus mediciones de implementación y resultados en modelos de lenguaje son reportes de los autores.",
+        "mechanism": "En vectores complejos de consulta y clave, las puntuaciones basadas en el cuadrado del producto interno hermítico se expresan mediante características de matrices de densidad de rango uno. La asociatividad produce sumas de prefijos, un estado de tamaño fijo y una recurrencia exacta para el operador de puntuación Born.",
+        "regime": "Mediciones del preprint en una sola capa con A100-40GB y H100 PCIe, mayormente con lote 1, además de pruebas pequeñas de modelos sobre WikiText-103 y PG-19. El tamaño exacto de características y estado es d² y d²(dv+1) números reales por cabeza, respectivamente.",
+        "strongest_baseline": "FlashAttention-2 para atención softmax cuadrática y atención lineal con compuertas para rendimiento de sistemas recurrentes/subcuadráticos; el artículo reporta que la atención lineal con compuertas es más rápida en sus comparaciones."
+      },
+      "title": "Un preprint deriva una recurrencia exacta de estado constante para la atención Born y mide sus compensaciones",
+      "why_it_matters": "El trabajo presenta una forma recurrente exacta para un operador de atención dependiente del contenido y mide dónde podrían convenir sus costos de memoria y latencia. El punto de cruce informado depende de la dimensión de características y de los kernels del hardware; el artículo identifica como límites los cabezales de mayor dimensión y la calidad en modelos de lenguaje. Por ello, el resultado aporta a la investigación de sistemas de contexto largo, pero no demuestra un mecanismo de atención ampliamente superior."
+    },
     "FCMO-34FD54DE9272": {
       "claims": [
         {
