@@ -12330,6 +12330,66 @@
       "title": "El artículo de TokenGate informa un prellenado de contexto largo más rápido mediante poda de tokens aprendida",
       "why_it_matters": "La latencia y la memoria del prellenado de contexto largo limitan la capacidad de respuesta y la concurrencia del servicio. Si estas mejoras reportadas se transfieren más allá de los modelos pequeños y la configuración de una sola GPU evaluados, aprender qué tokens requieren más procesamiento podría ofrecer una vía práctica para mejorar la eficiencia de modelos preentrenados existentes. El artículo no demuestra el rendimiento en producción, el ahorro de energía ni la conservación de calidad con lotes de servicio mayores."
     },
+    "FCMO-2FA896741A80": {
+      "claims": [
+        {
+          "label": "CLAIMED",
+          "text": "El artículo presenta modelos de decisión de acciones (ADM) que aprenden preferencias entre acciones candidatas a partir de simulaciones breves con anticipación privilegiada realizadas por un docente; luego usan esas preferencias para seleccionar acciones durante la inferencia y mejorar al agente actor."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "En las evaluaciones web reportadas con el actor congelado, el artículo informa aumentos medios de éxito de tareas de 5.8 puntos porcentuales con navegadores locales y 7.2 puntos con navegadores sigilosos frente a la línea base SFT-4B; informa mejoras en tres pruebas web, incluida una de alrededor de 10 puntos en WebVoyager. Son resultados reportados en el artículo."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "El artículo informa que una cabeza ADM compacta de 4M parámetros iguala el éxito web del decodificador de 4B probado con alrededor de 40% menos FLOPs del sistema. El artículo indica que estas cifras de cómputo del modelo excluyen la ejecución del navegador y, por ello, no miden el costo integral de extremo a extremo."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "El artículo informa que añadir un ADM a Qwen3.5-9B SFT alcanzó 60.1% de éxito en OSWorld-Verified; también informa mejoras al entrenar al agente con aprendizaje de preferencias fuera de línea y RL en línea en Online-Mind2Web. Son resultados de los autores bajo los protocolos que especifica el artículo."
+        },
+        {
+          "label": "NOT_ESTABLISHED",
+          "text": "La evidencia revisada no establece una reproducción independiente, generalización a más modelos y tareas, mejoras con conjuntos de acciones mayores o anticipación más larga, ni menor latencia o costo integral que incluya la ejecución del navegador."
+        }
+      ],
+      "contradictory_evidence": [],
+      "evidence_gaps": [
+        {
+          "description": "Los resultados cuantitativos de pruebas y entrenamiento del agente provienen de los autores; no se encontró ni realizó una reproducción independiente con protocolos comparables.",
+          "kind": "missing_independent",
+          "state": "open"
+        },
+        {
+          "description": "Los experimentos con ADM aprendido usan principalmente conjuntos de cinco acciones y horizontes breves de anticipación hasta H=6; no se establece el escalamiento a más acciones, horizontes mayores o distintos tamaños de datos de entrenamiento.",
+          "kind": "other",
+          "state": "open"
+        },
+        {
+          "description": "Los FLOPs del sistema reportados excluyen la ejecución del navegador, y el artículo señala que la generación de acciones candidatas y la interacción con el navegador también contribuyen a la latencia.",
+          "kind": "other",
+          "state": "open"
+        }
+      ],
+      "importance_rationale": "Si el método reportado se generaliza, aprender preferencias reutilizables orientadas a tareas podría mejorar tanto la selección durante la inferencia como el postentrenamiento de agentes en distintas tareas; la evidencia medida proviene de un estudio de los autores con regímenes limitados de conjuntos de acciones y anticipación.",
+      "limitations": [
+        "Ningún resultado cuantitativo se ha reproducido de forma independiente.",
+        "Los experimentos con ADM aprendido usan principalmente conjuntos de cinco acciones y horizontes de anticipación hasta H=6; ampliar esas opciones queda para trabajo futuro.",
+        "Los FLOPs del sistema excluyen la ejecución del navegador; el cómputo de la cabeza compacta no demuestra eficiencia de extremo a extremo.",
+        "La cobertura de tareas, modelos y entornos se limita a las configuraciones reportadas en el artículo."
+      ],
+      "relationships": [],
+      "summary": "Los autores presentan modelos de decisión de acciones (ADM), que aprenden a ordenar acciones candidatas a partir de simulaciones breves cuyo resultado futuro observa un docente privilegiado. Reportan mejoras frente a las líneas base de voto mayoritario o solo resultados en tareas web y de uso de computadoras, y reutilizan esas preferencias para entrenar al agente actor. En la configuración probada con un actor congelado, el artículo reporta un aumento medio de 5.8 puntos porcentuales en éxito de tareas web con navegadores locales y de 7.2 puntos con navegadores sigilosos; una cabeza de decisión compacta de 4M parámetros iguala el éxito web del decodificador probado de 4B con alrededor de 40% menos FLOPs del sistema. Son resultados reportados por los autores, no replicaciones independientes; los FLOPs del sistema excluyen la ejecución del navegador.",
+      "technical": {
+        "claimed_result": "Aumentos medios reportados de éxito en tareas web de 5.8 puntos porcentuales con navegadores locales y 7.2 con navegadores sigilosos; la cabeza ADM compacta de 4M parámetros iguala aproximadamente el éxito web del decodificador probado de 4B con alrededor de 40% menos FLOPs del sistema; los FLOPs excluyen la ejecución del navegador.",
+        "demonstrated_result": "La fuente demuestra directamente que los autores publicaron este método y reportaron estos resultados de pruebas. Esta revisión no reprodujo los resultados de forma independiente.",
+        "mechanism": "Un docente evalúa acciones candidatas ejecutando simulaciones futuras breves con acceso privilegiado; un ADM estudiante aprende preferencias usando solo la observación actual y el historial de interacción, y después puede seleccionar acciones durante la inferencia o aportar recompensas y preferencias para entrenar al agente actor.",
+        "regime": "Experimentos reportados por los autores en tres pruebas web y en configuraciones adicionales de OSWorld-Verified, ALFWorld y WebShop; los ADM aprendidos usan principalmente conjuntos de cinco acciones y horizontes hasta H=6.",
+        "strongest_baseline": "El artículo compara la selección con ADM con su actor SFT-4B y el voto mayoritario en las pruebas web reportadas; siguen pendientes comparaciones más amplias, con protocolos iguales e independientes."
+      },
+      "title": "Los modelos de decisión de acciones aprenden preferencias orientadas a tareas mediante anticipación privilegiada",
+      "why_it_matters": "Si el método reportado se generaliza, ofrece una forma de convertir experiencia privilegiada de corto horizonte en preferencias de acción reutilizables para la selección durante la inferencia y el postentrenamiento de agentes. Los resultados se limitan a los modelos, tareas, conjuntos de cinco acciones y horizontes breves del artículo; la transferencia más amplia y la eficiencia integral siguen sin establecerse."
+    },
     "FCMO-2FD75289C054": {
       "claims": [
         {
