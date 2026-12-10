@@ -38945,6 +38945,71 @@
       "title": "Tev informa avances en el entrenamiento de agentes de largo horizonte con entornos verificables y recompensas densas de progreso",
       "why_it_matters": "Si los resultados se reproducen, combinar estados intermedios verificables con recompensas densas podría facilitar la creación de datos para entrenar agentes de largo horizonte y reducir lotes de RL desperdiciados cuando ninguna trayectoria completa la tarea. Las mejoras reportadas se limitan a entornos sintéticos de terminal y subconjuntos de evaluación seleccionados; aún no demuestran capacidad general para trabajo profesional ni transferencia amplia."
     },
+    "FCMO-93EDB7910A4D": {
+      "claims": [
+        {
+          "label": "CLAIMED",
+          "text": "Los autores describen mediciones de 16 modelos MoE de pesos abiertos podados, en más de 2,400 ejecuciones y con más de 425 millones de tokens procesados y generados, usando GPU NVIDIA B300, B200 y H200."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "En la prueba de modelos abiertos reservados del artículo, 75% de los modelos elegibles queda dentro del intervalo proxy reportado, todos quedan a menos de 2× de la energía medida y el sesgo medio geométrico es 1.13×; se excluyen cuatro modelos que no pertenecen al conjunto proxy elegible."
+        },
+        {
+          "label": "DEMONSTRATED",
+          "text": "CLEER estima la energía de modelos cerrados al relacionarlos con modelos proxy abiertos medidos, proyectar la potencia a partir de latencia y rendimiento, y distribuir las estimaciones entre tokens de entrada y salida; Gemini usa una calibración aparte basada en divulgaciones de Google."
+        },
+        {
+          "label": "NOT_ESTABLISHED",
+          "text": "Los valores reportados para modelos cerrados son estimaciones, no mediciones directas de despliegues de proveedores; el informe no establece de manera independiente la energía de proveedores ni las huellas de instalaciones."
+        }
+      ],
+      "contradictory_evidence": [],
+      "evidence_gaps": [
+        {
+          "description": "No se volvió a calcular de forma independiente la validación con modelos reservados a partir de datos por ejecución; los materiales del repositorio revisados no demuestran que la versión actual del panel coincida con los resultados del artículo del 9 de diciembre.",
+          "kind": "reproduction_missing",
+          "state": "open",
+          "updated_at": "2026-12-10T15:24:07Z"
+        },
+        {
+          "description": "El proxy se ancla en consultas de unos 100 tokens, omite la descarga de cachés de producción y no modela la electricidad, el agua ni los impactos de red de instalaciones concretas.",
+          "kind": "regime_unclear",
+          "state": "open",
+          "updated_at": "2026-12-10T15:24:07Z"
+        }
+      ],
+      "importance_rationale": "Si la validación reportada se transfiere a los despliegues de proveedores, las curvas proxy medidas podrían mejorar estimaciones útiles para decisiones en distintos modelos cerrados y regímenes de servicio. El artículo no establece el consumo energético real de proveedores ni el impacto ambiental total.",
+      "limitations": [
+        "Los valores de energía para modelos cerrados son estimaciones, no telemetría directa de proveedores; la selección de arquitecturas proxy y las condiciones de despliegue afectan su transferencia.",
+        "La validación con modelos reservados excluye cuatro modelos que quedaron fuera del conjunto proxy elegible. El 75% dentro del intervalo es un resultado reportado por los autores, no una reproducción independiente.",
+        "La desviación estándar reportada se deriva al tratar el rango mínimo-máximo de los modelos proxy como un intervalo normal aproximado de 95%; es una convención de modelado, no una garantía de cobertura empírica.",
+        "La configuración podada en un solo nodo no reproduce la comunicación all-to-all ni la descarga de cachés de proveedores; el artículo toma como referencia consultas de alrededor de 100 tokens.",
+        "El artículo no establece energía de instalaciones, agua de instalaciones ni efectos de la red eléctrica a partir de sus estimaciones por token; Gemini usa una calibración distinta.",
+        "El informe de OpenAI sobre consultas de julio de 2026 usa telemetría de centros de datos del proveedor y difiere en mezcla de productos, periodo de medición y límites del sistema; no constituye una comparación equivalente."
+      ],
+      "relationships": [
+        {
+          "summary": "Ambos trabajos estudian la contabilidad de recursos de inferencia, pero CLEER estima energía por token para modelos cerrados a partir de modelos proxy abiertos, mientras que OpenAI informa mediciones de consultas de julio de 2026 basadas en registros de sus centros de datos. Las unidades, muestras y límites del sistema son distintos, por lo que un estudio no valida ni permite ordenar directamente al otro.",
+          "target_id": "FCMO-2798F8A6CCE4",
+          "type": "compares"
+        }
+      ],
+      "summary": "Un artículo de arXiv publicado el 9 de diciembre de 2026 presenta CLEER-Text, un método que mide potencia y latencia en 16 modelos MoE de pesos abiertos podados y después relaciona modelos cerrados con arquitecturas proxy para estimar la energía por token de entrada y de salida. Los autores reportan más de 2,400 ejecuciones en tres tipos de GPU y una prueba con modelos reservados en la que 75% de los modelos elegibles quedó dentro del intervalo estimado y todos quedaron a menos de 2× de la energía medida. Son resultados reportados por los autores: los valores para modelos cerrados son estimaciones, el intervalo se deriva del rango mínimo-máximo de los modelos proxy mediante una convención de distribución normal, y no se hizo una reproducción independiente.",
+      "technical": {
+        "claimed_result": "Los autores reportan más de 2,400 ejecuciones en 16 modelos podados y tres generaciones de GPU. En el subconjunto elegible reservado, 75% queda dentro del intervalo proxy, todos los casos quedan a menos de 2× y el sesgo medio geométrico es 1.13×.",
+        "compute_or_cost": "El artículo reporta más de 425 millones de tokens en más de 2,400 ejecuciones. No se auditó de forma independiente el costo de cómputo.",
+        "demonstrated_result": "El artículo y un repositorio público de código y datos están disponibles; el artículo especifica el método y describe el diseño experimental. Esto no establece de forma independiente el desempeño reportado del método.",
+        "implementation_status": "Existe un panel público y un repositorio, pero el panel indica que su versión de datos es del 2026-09-29; en esta revisión no se comprobó que reproduzca los resultados del artículo del 9 de diciembre.",
+        "mechanism": "Medir potencia y latencia en modelos MoE abiertos podados por parámetros activos bajo distintas GPU, grados de paralelismo de expertos, tamaños de lote y longitudes de prompt; relacionar modelos cerrados con modelos proxy; proyectar la potencia según el rendimiento observado; estimar energía por token de entrada y salida.",
+        "novelty": "Un proceso de estimación para modelos cerrados que combina curvas medidas de potencia y latencia con la relación entre arquitecturas y características observables de rendimiento. La novedad y superioridad comparativa son afirmaciones de los autores.",
+        "regime": "Mediciones proxy de modelos MoE abiertos en GPU B300, B200 y H200; las estimaciones de modelos cerrados se anclan en parte a prompts de 100 tokens y percentiles públicos de latencia y rendimiento. Se excluyen cuatro modelos fuera del conjunto proxy elegible al reportar cobertura del intervalo.",
+        "reproducibility": "El preprint describe el método y el proyecto publica código y datos del panel. En esta activación no se reprodujo el proceso de validación reservada ni se recalculó a partir de mediciones por ejecución.",
+        "strongest_baseline": "El artículo compara el método con EcoLogits, Greenpixie y How Hungry is AI, que usan datos, inferencias de tamaño de modelo y supuestos de despliegue distintos. La telemetría de OpenAI de julio de 2026 es un estudio aparte de mediciones por consulta del proveedor y no equivale a las estimaciones por token de CLEER."
+      },
+      "title": "CLEER-Text estima la energía de inferencia de modelos cerrados con modelos proxy podados y medidos",
+      "why_it_matters": "Hay pocos datos de telemetría de proveedores. Un método basado en mediciones de modelos abiertos podría producir estimaciones de energía para modelos cerrados más sensibles a la arquitectura, el hardware, las condiciones de servicio y la longitud de las respuestas que las heurísticas basadas solo en el número de parámetros. El artículo no mide directamente despliegues de proveedores ni establece huellas de instalaciones. El informe independiente de OpenAI sobre telemetría de consultas de julio de 2026 usa registros de centros de datos del proveedor y difiere en productos, unidades y límites del sistema; no valida CLEER en una comparación equivalente."
+    },
     "FCMO-944F8E4AE0AA": {
       "claims": [
         {
