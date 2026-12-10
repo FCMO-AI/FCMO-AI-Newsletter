@@ -2084,6 +2084,64 @@
       "title": "Un informe de la OMS describe la supervisión ética en tres tipos de investigación de salud relacionada con IA",
       "why_it_matters": "La IA está entrando a la investigación en salud mediante el análisis de datos, las herramientas usadas para investigar y la evaluación de las propias tecnologías de IA. Un marco de la OMS que distingue estas categorías y señala funciones para comités de ética y otras instituciones podría influir en la gobernanza de la investigación. Sus recomendaciones no son reglas vinculantes y aquí no se establecen efectos de implementación ni resultados de salud."
     },
+    "FCMO-07882F9E1221": {
+      "claims": [
+        {
+          "label": "CLAIMED",
+          "text": "Los autores describen Myla como un runtime CPU-GPU adaptado al hardware para inferencia de mezcla de expertos, que ajusta la ubicación y ejecución de expertos a las limitaciones de memoria e interconexión del sistema."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "En siete sistemas CPU-GPU modestos, el artículo reporta una aceleración media geométrica de inferencia de 1.35× y una mejora energética de 1.34× frente a una línea base de llama.cpp ajustada, en las configuraciones probadas."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "El artículo informa contra-regímenes en los que PCIe rápido favorece más la ejecución basada en caché, y en los que Myla ofrece poca o ninguna ventaja cuando el modelo casi cabe en la memoria de GPU."
+        },
+        {
+          "label": "NOT_ESTABLISHED",
+          "text": "El artículo no demuestra reproducción independiente, rendimiento amplio entre generaciones de hardware y cargas MoE, ni ahorros de costo medidos en despliegues."
+        }
+      ],
+      "contradictory_evidence": [],
+      "evidence_gaps": [
+        {
+          "description": "Las comparaciones de velocidad y energía reportadas no se han reproducido de forma independiente.",
+          "kind": "missing_independent",
+          "state": "open"
+        },
+        {
+          "description": "La página del artículo revisada no enlazaba un repositorio público con el código de Myla.",
+          "kind": "missing_artifact",
+          "state": "open"
+        },
+        {
+          "description": "Se desconoce la generalidad más allá de los siete sistemas probados y las cargas MoE descritas.",
+          "kind": "regime_unclear",
+          "state": "open"
+        }
+      ],
+      "importance_rationale": "Si las mejoras reportadas se sostienen en despliegues pertinentes, un runtime MoE adaptado al hardware podría ampliar la inferencia útil en sistemas CPU-GPU económicos ya existentes y cambiar decisiones de despliegue local; el resultado se limita a siete sistemas y cargas evaluadas, y no demuestra capacidad de modelos de frontera ni generalidad amplia entre equipos.",
+      "limitations": [
+        "Los resultados de rendimiento son reportados por los autores y no se reprodujeron de forma independiente en esta activación.",
+        "Los resultados cubren siete sistemas CPU-GPU modestos y las cargas y configuraciones probadas; se desconoce su transferencia a otros equipos, modelos y condiciones de servicio.",
+        "El artículo reporta contra-regímenes: en sistemas PCIe más rápidos puede convenir la ejecución basada en caché, y algunos modelos caben casi por completo en la memoria de GPU.",
+        "La página del artículo revisada no enlazaba un repositorio público de Myla; no se establecieron despliegue en vivo, fiabilidad de producción ni efectos de costo de extremo a extremo."
+      ],
+      "relationships": [],
+      "summary": "El artículo de Myla describe un runtime adaptado al hardware para inferencia de mezcla de expertos en siete sistemas CPU-GPU modestos. Los autores reportan una aceleración media geométrica de 1.35× y una mejora energética de 1.34× frente a llama.cpp ajustado, en las configuraciones probadas. El artículo también muestra contra-regímenes: PCIe más rápido puede favorecer la ejecución basada en caché, mientras que cuando el modelo casi cabe en la memoria de la GPU la ganancia puede ser mínima o nula. Son resultados de benchmarks reportados por los autores, no reproducidos de forma independiente; la página del artículo revisada no enlazaba un repositorio público de implementación.",
+      "technical": {
+        "claimed_result": "El artículo reporta una aceleración media geométrica de 1.35× y una mejora energética de 1.34× frente a llama.cpp ajustado en siete sistemas CPU-GPU modestos, con contra-regímenes explícitos para PCIe rápido y modelos que casi caben en la GPU.",
+        "compute_or_cost": "El artículo reporta mediciones de energía y rendimiento de inferencia; no se establecieron gastos de despliegue, costo total de propiedad ni una reducción medida del costo de servicio.",
+        "demonstrated_result": "El artículo documenta las configuraciones evaluadas y reporta mediciones de benchmark; esta revisión no las reprodujo ni estableció un despliegue de producción.",
+        "mechanism": "Los autores describen un runtime adaptativo que coordina la ubicación de expertos y la ejecución CPU-GPU de acuerdo con la memoria del sistema y la interconexión. Los detalles de implementación y parámetros deben entenderse como reportados en el artículo.",
+        "regime": "Siete sistemas CPU-GPU modestos, cuatro modelos MoE y 32 prompts ShareGPT por sistema, según el artículo. Los resultados dependen del ajuste del modelo en la memoria de GPU y de la interconexión.",
+        "reproducibility": "El HTML de arXiv revisado incluye métodos, configuración del sistema, cargas, comparaciones y limitaciones; no se encontró un repositorio público de implementación enlazado en la página consultada.",
+        "strongest_baseline": "llama.cpp ajustado en las configuraciones de los autores. El agregado reportado no es una comparación independiente, y el artículo documenta regímenes donde la alternativa ofrece rendimiento similar o mejor."
+      },
+      "title": "Myla reporta mejoras de inferencia MoE en CPU-GPU con GPU antiguas",
+      "why_it_matters": "Muchos sistemas capaces pero antiguos tienen poca memoria de GPU, lo que vuelve la asignación entre CPU y GPU un cuello de botella práctico para la inferencia. Si las mediciones reportadas se generalizan a cargas comparables, un runtime que adapte la ubicación de expertos al hardware podría mejorar la latencia y el consumo energético sin exigir un acelerador nuevo. La evidencia cubre siete sistemas y cargas concretas; no demuestra ventajas amplias de despliegue ni superioridad con cualquier interconexión o modelo."
+    },
     "FCMO-07937B0DCED2": {
       "claims": [
         {
@@ -15240,6 +15298,71 @@
       },
       "title": "IBM informa mejoras dependientes del modelo y fallos de despliegue en sistemas de memoria para agentes",
       "why_it_matters": "Este artículo ofrece un análisis concreto de la memoria para agentes en pruebas comparativas y en una integración empresarial informada por los autores. Su conclusión principal es condicional: conjuntos de memoria mayores ayudaron a algunos modelos más capaces, mientras que recuperar una selección ayudó a un modelo más débil; además, un respaldo frecuente no garantizó que una pauta fuera correcta. Los fallos operativos descritos hacen centrales la procedencia, la validación, las comparaciones con armazones fijos y la detección visible de errores. El impacto independiente y en condiciones reales sigue sin establecerse."
+    },
+    "FCMO-39F6814CC8A7": {
+      "claims": [
+        {
+          "label": "DEMONSTRATED",
+          "text": "Google DeepMind publicó un artículo que describe AlphaFold Kinome y la AlphaFold Database muestra las predicciones publicadas para humanos y cinco eucariotas modelo bajo una licencia no comercial."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "En un conjunto humano reservado de 617 sitios de fosforilación y 372 quinasas activas de serina/treonina, los autores reportan una mediana de rango de la quinasa verdadera de 12 para AFK, frente a 33 para matrices de especificidad de péptidos y 44/46 para dos modelos de secuencia reentrenados con la misma partición."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "Los autores reportan clasificación sin ajuste en levadura de fisión y un experimento de inhibición de Ark1 en células vivas: bajó la fosforilación en 16 sitios de 14 proteínas; 11 sitios no se habían vinculado previamente con Ark1."
+        },
+        {
+          "label": "NOT_ESTABLISHED",
+          "text": "El trabajo no demuestra que las predicciones de AFK reemplacen la validación experimental, se generalicen a quinasas de tirosina o recuperen todas las relaciones quinasa-sustrato in vivo."
+        }
+      ],
+      "contradictory_evidence": [],
+      "evidence_gaps": [
+        {
+          "description": "La clasificación principal, la calibración y la validación in vivo reportadas aún no se han reproducido de manera independiente en esta revisión.",
+          "kind": "missing_independent",
+          "state": "open",
+          "updated_at": "2026-12-10T17:23:11Z"
+        },
+        {
+          "description": "El artículo dice que el código y los pesos del modelo estarán disponibles tras la publicación final con revisión por pares; por ahora, la AlphaFold Database confirma los datos de predicción bajo licencia CC BY-NC 4.0.",
+          "kind": "missing_artifact",
+          "state": "open",
+          "updated_at": "2026-12-10T17:23:11Z"
+        },
+        {
+          "description": "El método actual se limita a predicciones de quinasas de serina/treonina y no modela todo el contexto celular ni las interacciones con socios reguladores.",
+          "kind": "regime_unclear",
+          "state": "open",
+          "updated_at": "2026-12-10T17:23:11Z"
+        }
+      ],
+      "importance_rationale": "Si las predicciones reportadas se generalizan, ordenar quinasas con conciencia estructural y confianza calibrada podría reducir de forma relevante el costo de búsqueda experimental y generar hipótesis sobre señalización entre organismos; la evidencia actual se limita a los regímenes probados de quinasas Ser/Thr y a las validaciones de los autores.",
+      "limitations": [
+        "Todos los resultados científicos son reportados por los autores del artículo y no se reprodujeron de forma independiente en esta revisión.",
+        "La evaluación trata quinasas de serina/treonina; el artículo indica que no se evaluaron ni publicaron predicciones de quinasas de tirosina.",
+        "AFK predice compatibilidad bioquímica intrínseca, necesaria pero insuficiente para la fosforilación in vivo; las anotaciones contextuales son incompletas y tienen sesgos.",
+        "Para kinomas completos, los autores describen las predicciones como una herramienta para generar hipótesis y acotar búsquedas experimentales, no como sustituto de experimentos.",
+        "Siguen sin resolverse las quinasas con baja homología, las interacciones que requieren socios reguladores no catalíticos y los aparentes falsos positivos que podrían ser sustratos verdaderos aún no anotados.",
+        "Las predicciones publicadas tienen licencia CC BY-NC 4.0. El artículo afirma que el código y los pesos del modelo se publicarán tras la aceptación final con revisión por pares; esa disponibilidad futura no está confirmada actualmente."
+      ],
+      "relationships": [],
+      "summary": "Un artículo de 28 páginas de Google DeepMind presenta AlphaFold Kinome (AFK), que adapta un modelo estructural derivado de AlphaFold 3 para ordenar interacciones entre quinasas de serina/treonina y sustratos usando el contexto de proteínas completas y niveles de confianza calibrados. Los autores reportan una mejor clasificación de quinasas humanas en un conjunto reservado frente a métodos basados en péptidos y secuencias, predicciones sin ajuste en levadura de fisión y una validación dirigida en células vivas: tras inhibir Ark1, disminuyó la fosforilación de 16 sitios en 14 proteínas, incluidos 11 sitios que antes no se vinculaban con Ark1. Publican 154.7 millones de predicciones para humanos y cinco eucariotas modelo en la AlphaFold Database bajo CC BY-NC 4.0. Son resultados reportados en el artículo; el método ayuda a priorizar hipótesis y no sustituye la validación biológica.",
+      "technical": {
+        "claimed_result": "Los autores reportan para humanos una mediana de rango reservado de 12 frente a 33 para PSSM de péptidos y 44/46 para modelos de secuencia; transferencia sin ajuste a levadura de fisión y validación por inhibición de Ark1 en células vivas de 16 sitios en 14 proteínas, incluidos 11 sin vínculo previo conocido.",
+        "compute_or_cost": "No se midió el costo operativo ni el ahorro de tiempo experimental. Los autores presentan la reducción de listas de candidatos como una ayuda de investigación estimada, no como una mejora medida del rendimiento de laboratorio.",
+        "demonstrated_result": "El artículo fechado y la publicación de la base de datos están disponibles; el artículo detalla el método y reporta su evaluación, y la base enlazada actualmente muestra anotaciones de Kinome.",
+        "implementation_status": "Las predicciones Kinome están integradas en la AlphaFold Database para uso no comercial bajo CC BY-NC 4.0. El artículo dice que el código y los pesos se publicarán tras la aceptación final con revisión por pares; no se confirmó la disponibilidad actual de un modelo ejecutable.",
+        "mechanism": "Adapta representaciones estructurales internas de AlphaFold 3 mediante LoRA, cofactores catalíticos, recortes anclados al sitio activo y un conjunto de cabezales para estimar probabilidades calibradas e incertidumbre de interacción quinasa-sustrato; luego ordena quinasas candidatas para cada sitio de serina/treonina.",
+        "novelty": "Usa contexto estructural 3D de proteínas completas y niveles calibrados de confianza por sitio para clasificar a escala de kinoma, con predicciones entre especies y validación dirigida en células vivas.",
+        "regime": "Partición humana reservada: 617 sitios × 372 quinasas activas Ser/Thr. Evaluación entre especies: 284 sitios S. pombe de estudios de bajo rendimiento, 83 sustratos y 40 quinasas, clasificados entre 109 quinasas. Publicación de la base: 548,045 sitios de fosforilación, 1,303 quinasas y 154,683,151 predicciones para humanos y cinco eucariotas modelo.",
+        "reproducibility": "El artículo incluye métodos amplios y un apéndice, pero aplaza el código y los pesos del modelo hasta la publicación final con revisión por pares; los datos de predicción están disponibles bajo una licencia no comercial.",
+        "strongest_baseline": "En la misma partición humana reservada, el artículo compara AFK con matrices PSSM derivadas de experimentos (rango 33) y los modelos de secuencia KolossuS/DARKIN (44/46); una evaluación sin ajuste en S. pombe compara con predicciones basadas en cribados de péptidos."
+      },
+      "title": "Google DeepMind presenta predicciones de señalización de quinasas basadas en estructuras y validación en levadura de fisión",
+      "why_it_matters": "Si los resultados reportados se sostienen, combinar contexto de interacción 3D con abstención basada en confianza podría reducir la búsqueda experimental necesaria para estudiar redes de señalización y ampliar las predicciones a organismos menos caracterizados. La publicación destaca por su alcance e incluye pruebas dirigidas en células vivas, aunque limita el método a quinasas de serina/treonina y señala que las predicciones a escala de todo el kinoma ayudan a enfocar experimentos, no a reemplazarlos."
     },
     "FCMO-3A16714B7377": {
       "claims": [
