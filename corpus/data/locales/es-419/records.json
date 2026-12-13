@@ -57079,6 +57079,64 @@
       "title": "ASPIRE expone la brecha entre bucles autónomos de actualización y ganancias de capacidad retenidas a partir de objetivos vagos",
       "why_it_matters": "A la I+D automatizada y a los agentes que se auto-mejoran se les suele atribuir éxito por trabajos de entrenamiento completados, experimentos generados o sistemas hijos que superan a un predecesor inmediato. ASPIRE muestra por qué ésos son puntos finales insuficientes cuando el objetivo mismo está subespecificado. Un sistema puede optimizar un proxy coherente, dañar el modelo original, recuperarse luego respecto del padre dañado y aun así seguir por debajo de la base de entrada. Para IA de mayor autonomía, operacionalizar objetivos debe convertirse en una capacidad medible de primer nivel: definir qué significa el objetivo, preservar interpretaciones alternativas, usar proxies adaptativos diversos, reservar evidencia independiente de confirmación y promover sólo ganancias relativas a la base que sobrevivan pruebas de retención. Esta frontera es directamente relevante para distinguir a un becario de investigación automatizado que ejecuta trabajo bien definido de un científico más autónomo que debe decidir qué debe contar como progreso científico."
     },
+    "FCMO-DC4827EAC4CE": {
+      "claims": [
+        {
+          "label": "CLAIMED",
+          "text": "El preprint describe la Consistencia de Estados en Espera (Wait-CS), un objetivo sin etiquetas que entrena las posiciones de relaciones aún no ejecutadas para conservar representaciones legibles en un ciclo compartido de Transformer causal completo mientras se ejecutan operaciones anteriores."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "En un mundo relacional controlado con 500 entidades y 20 relaciones de permutación aleatoria, los autores informan una precisión de 100.00% hasta 1,024 saltos y de 99.92% a 2,048 saltos para un Transformer causal completo de cuatro bloques, entrenado solo con respuestas de hasta dos saltos y Denoising Wait-CS."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "Los autores informan una precisión de 100% hasta una profundidad de 128 en su tarea de navegación en cuadrícula no biyectiva, y una precisión media de 98.53%–99.37% en variantes de búsqueda dinámica en contexto a profundidad 128."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "En los regímenes probados, el artículo informa que la deriva de los estados en espera y el error al escribir entidades, medidos respecto de la tolerancia de lectura del siguiente ciclo, distinguen la composición exitosa de la fallida. Los autores realizaron las intervenciones y los diagnósticos; aquí no se reprodujeron de manera independiente."
+        },
+        {
+          "label": "NOT_ESTABLISHED",
+          "text": "El preprint revisado no demuestra transferencia al razonamiento en lenguaje natural, detención autónoma, manejo de dependencias no lineales ni capacidad general de agentes. La inferencia serial de un salto por ciclo usa un presupuesto de profundidad externo y tiene un costo total de atención densa O(d^3)."
+        }
+      ],
+      "contradictory_evidence": [],
+      "evidence_gaps": [
+        {
+          "description": "本次未独立复现深层组合和等待状态消融结果；作者项目页的代码链接在所检查页面中没有可用目标。",
+          "kind": "missing_independent",
+          "state": "open"
+        },
+        {
+          "description": "研究没有评估自然语言推理或真实任务中的已学习操作迁移；该方法要求预先指定等待/执行/保持位置布局和串行深度预算。",
+          "kind": "other",
+          "state": "open"
+        }
+      ],
+      "importance_rationale": "Si se reproduce de forma independiente en tareas comparables de composición algorítmica, conservar las operaciones aún no usadas durante las actualizaciones recurrentes podría mejorar de manera importante cómo los modelos en bucle aprenden cómputo reutilizable a partir de etiquetas poco profundas. La evidencia se limita a tareas sintéticas y estructuradas informadas por los autores; la inferencia serial escala como O(d^3) y no se probó el lenguaje natural.",
+      "limitations": [
+        "Todos los resultados principales son informes de los autores; no se realizó una reproducción independiente.",
+        "El resultado principal a profundidad 2,048 usa un mundo relacional sintético y controlado con mapas de permutación aleatoria; no demuestra razonamiento en lenguaje natural ni capacidad general de agentes.",
+        "La inferencia serial usa un presupuesto externo R=d y un salto por ciclo; el artículo indica un costo total de atención densa O(d^3) y no aprende duplicación de punteros ni detención autónoma.",
+        "La comparación con API de frontera usa presupuestos y protocolos distintos; sirve como contexto de fiabilidad práctica, no como comparación de capacidades con cómputo equiparado.",
+        "El enlace de código en la página del proyecto de los autores no tuvo un destino funcional en la vista inspeccionada; no se recuperó la versión de código/configuración, aunque el artículo detalla los protocolos."
+      ],
+      "relationships": [],
+      "summary": "Un preprint de arXiv del 9 de diciembre presenta la Consistencia de Estados en Espera (Wait-CS), un objetivo sin etiquetas que enseña a las posiciones de relaciones no ejecutadas a conservar su legibilidad entre ciclos. En un mundo controlado con 500 entidades y 20 relaciones de permutación aleatoria, los autores informan que un Transformer causal completo de cuatro bloques, entrenado con respuestas de hasta dos saltos, alcanzó 100% de precisión hasta 1,024 saltos y 99.92% a 2,048 saltos. También informan transferencia a navegación en cuadrícula no biyectiva y búsqueda dinámica en contexto hasta 128 saltos. Son resultados informados por los autores, no reproducidos de manera independiente; el artículo no evalúa razonamiento en lenguaje natural.",
+      "technical": {
+        "claimed_result": "En la tarea relacional sintética principal, los autores informan 100% de precisión hasta profundidad 1,024 y 99.92% a profundidad 2,048 con Denoising Wait-CS, usando respuestas supervisadas solo hasta dos saltos. Las transferencias estructuradas incluyen navegación en cuadrícula no biyectiva y búsqueda dinámica en contexto hasta profundidad 128.",
+        "compute_or_cost": "El artículo informa entre 6.6 y 7.4 horas de entrenamiento en una GPU H100 para Denoising Wait-CS (6.9 horas para Clean Wait-CS). A profundidad 2,048, informa 22.4 segundos por cadena con lote 5 en una H100, alrededor de 2.5 horas-GPU para 400 cadenas. El costo total de inferencia serial con atención densa es O(d^3).",
+        "demonstrated_result": "El preprint de arXiv y el protocolo experimental descrito están disponibles públicamente. No se realizó una reproducción independiente; el rendimiento numérico y los hallazgos mecanísticos siguen siendo informes de los autores.",
+        "mechanism": "Wait-CS aplica una pérdida de consistencia a estados construidos que representan posiciones completadas, en ejecución y en espera. Entrena las representaciones de relaciones en espera para que permanezcan cerca de sus vectores de incrustación limpios (o regresen tras pequeñas perturbaciones), mientras deja libre el frente de ejecución. Las etiquetas superficiales de respuesta y los anclajes de incrustación alinean las entidades recién escritas con la interfaz de entrada del siguiente ciclo.",
+        "regime": "Ciclo compartido de Transformer causal completo de cuatro bloques; mundo principal con 500 entidades y 20 relaciones de permutación aleatoria; 10,000 hechos atómicos y 80,000 etiquetas de respuesta de dos saltos; prefijos superficiales de entidades; supervisión de respuestas a uno y dos saltos; la inferencia natural usa R=d, un ciclo serial por salto.",
+        "reproducibility": "El preprint informa medias y varianzas de varias semillas para sus tablas principales y procedimientos detallados de entrenamiento y evaluación. No se encontró ni realizó una reproducción independiente. El enlace de código de la página del proyecto de los autores no tuvo un destino funcional en la vista inspeccionada.",
+        "strongest_baseline": "El artículo compara modelos entrenados con ciclos, cadena de pensamiento, supervisión más profunda, aprendizaje por refuerzo y objetivos recurrentes portados en su mundo sintético. Para la comparación con API de frontera se proporciona toda la tabla de hechos atómicos, pero los autores advierten que no iguala cómputo ni protocolo."
+      },
+      "title": "Un artículo sobre Transformers en bucle informa composición de 2,048 saltos a partir de etiquetas de dos saltos",
+      "why_it_matters": "El estudio propone un mecanismo y un objetivo de entrenamiento concretos para un fallo conocido del cómputo recurrente: las operaciones futuras pueden volverse ilegibles antes de recibir sus entradas, incluso cuando cada paso se decodifica correctamente. Si el resultado resiste una reproducción independiente y se transfiere a tareas menos controladas, podría orientar el entrenamiento de modelos en bucle. El régimen demostrado es acotado y la inferencia serial de un salto por ciclo escala mal con la profundidad."
+    },
     "FCMO-DD19D23AA33E": {
       "claims": [
         {
