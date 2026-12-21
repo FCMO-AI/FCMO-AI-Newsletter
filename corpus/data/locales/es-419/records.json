@@ -24764,6 +24764,64 @@
       "title": "Reuters informa que Meta pausó una prueba de apoyo humano en las llamadas de Muse tras inquietudes por la divulgación",
       "why_it_matters": "Si el reportaje es preciso, la prueba muestra cómo puede haber trabajo humano detrás de un agente presentado como capaz de realizar tareas reales de forma autónoma. Esto afecta la divulgación a las personas usuarias, la privacidad y la interpretación de las tasas de éxito, aunque la evidencia disponible consiste en un reportaje de Reuters basado en publicaciones internas y una respuesta de la empresa."
     },
+    "FCMO-599E8B0F742C": {
+      "claims": [
+        {
+          "label": "CLAIMED",
+          "text": "En experimentos con SGLang y vLLM bajo planificación FCFS, los autores informan que un aumento de 200 sesiones durante un minuto provocó saturación persistente de la caché KV en 30/30 pruebas iniciales con modelos 7B/8B y en 8/8 pruebas con A40 de 48 GB; cuando ocurrió, la latencia mediana de sesión aumentó entre 20.8–35.4×. Estos resultados corresponden a las cargas y configuraciones evaluadas en el artículo."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "Los autores informan que los límites de admisión de sesiones evitaron la saturación mediante colas sin pérdida en 30/30 pruebas, y que un límite con pausas restauró los aciertos de caché en las pruebas A100, A40 y TP4 32B informadas. Son experimentos reportados por el artículo, no reproducciones independientes."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "El artículo demuestra un umbral de estabilidad para su modelo de colas FCFS/LRU declarado: por debajo de la capacidad modelada sin aciertos, los turnos de seguimiento conservan aciertos; por encima, los aciertos terminan por cesar y las colas crecen linealmente. El teorema depende de los supuestos del modelo y no establece tasas de colapso en producción."
+        },
+        {
+          "label": "NOT_ESTABLISHED",
+          "text": "Los resultados no establecen la frecuencia del colapso de caché en tráfico de producción ni la transferencia entre motores de servicio, políticas de espera del cliente, cargas y configuraciones de despliegue."
+        }
+      ],
+      "contradictory_evidence": [],
+      "evidence_gaps": [
+        {
+          "description": "No se encontró ni se realizó una reproducción independiente de un resultado representativo de aumento de carga y límite de admisión.",
+          "kind": "missing_independent",
+          "state": "open"
+        },
+        {
+          "description": "No se inspeccionó el repositorio de artefactos ampliado vinculado al artículo ni se fijó su revisión exacta.",
+          "kind": "missing_artifact",
+          "state": "open"
+        },
+        {
+          "description": "Se desconocen la prevalencia en tráfico real y la transferencia entre políticas de espera/reintento del cliente y configuraciones de servicio.",
+          "kind": "other",
+          "state": "open"
+        }
+      ],
+      "importance_rationale": "Si la inestabilidad de saturación de caché y sus controles reportados se transfieren a cargas de servicio de agentes en producción, podrían cambiar de forma material la planificación de capacidad, las expectativas de latencia y el diseño de control de admisión. Los experimentos cubren motores, hardware y cargas especificadas; no se establece la prevalencia en producción.",
+      "limitations": [
+        "Los resultados empíricos son informes de los autores y no se reprodujeron de forma independiente.",
+        "Las llegadas y los tokens evaluados son sintéticos; el artículo modela sesiones de un solo agente sin espera del cliente y distingue la reproducción simulada de trazas públicas de cargas reales de producción.",
+        "El teorema de colas depende de supuestos explícitos FCFS/LRU; no mide tasas de colapso en producción.",
+        "No se inspeccionó un artefacto con revisión exacta fijada; sigue sin verificarse la revisión de código y datos de la versión ampliada.",
+        "No se ha establecido la transferencia más allá de los motores, el hardware, la configuración de servicio y los patrones de sesión evaluados."
+      ],
+      "relationships": [],
+      "summary": "El artículo estudia si los contextos crecientes de las sesiones de agentes pueden desestabilizar el servicio mediante caché de prefijos. En configuraciones FCFS de SGLang y vLLM, los autores informan saturación persistente tras aumentos de sesiones, con grandes incrementos de latencia cuando ocurrió el colapso. También informan que límites de admisión evitaron o revirtieron la saturación en varias configuraciones evaluadas. Un modelo de colas FCFS/LRU demuestra por separado un umbral de estabilidad bajo sus supuestos. Los experimentos usan motores, GPU y cargas sintéticas especificadas; no estiman la prevalencia del colapso en producción ni prueban una transferencia amplia.",
+      "technical": {
+        "claimed_result": "Los autores informan saturación persistente de la caché ante aumentos específicos y dicen que los límites de sesiones la previenen o revierten en las configuraciones probadas; un teorema FCFS/LRU identifica un umbral de estabilidad condicionado por el modelo.",
+        "demonstrated_result": "El HTML del artículo describe experimentos con motores y GPU, resultados de control de admisión y un teorema de modelo de colas. Esta revisión no reprodujo de forma independiente los experimentos ni probó cargas reales.",
+        "mechanism": "La expulsión de caché convierte turnos de seguimiento en fallas de prellenado completo; el trabajo adicional aumenta las colas e induce nuevas expulsiones. Los límites de admisión restringen sesiones activas, mientras que pausar y descartar alteran la recuperación ante sobrecarga.",
+        "regime": "SGLang 0.5.22 y vLLM 0.32.0; configuraciones A100, A40 de 48 GB y TP4 32B; cargas sintéticas fijas de tokens y sesiones; el modelo principal de sesión de agente no incluye espera del cliente.",
+        "reproducibility": "Se revisó el HTML v1 de arXiv; no se estableció reproducción independiente ni revisión exacta del artefacto ampliado.",
+        "strongest_baseline": "El artículo compara ejecuciones pareadas sin aumento y con límites frente a aumentos sin límite; informa colapso en 30/30 aumentos iniciales para modelos 7B/8B frente a prevención de saturación en 30/30 límites con cola sin pérdida, según los autores."
+      },
+      "title": "El artículo reporta saturación persistente de la caché de prefijos y controles de admisión en configuraciones evaluadas de servicio de agentes con LLM",
+      "why_it_matters": "Si el mecanismo informado aparece en servicios de agentes desplegados, las fallas de caché pueden amplificar el trabajo de prellenado y las colas, por lo que la política de admisión de sesiones podría ser un control principal de estabilidad. El artículo ofrece predicciones comprobables y controles acotados, pero siguen sin verificarse el tráfico de producción, la espera entre reintentos del cliente y la transferencia a otros motores."
+    },
     "FCMO-59C524D8FB84": {
       "claims": [
         {
