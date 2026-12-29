@@ -41469,6 +41469,69 @@
       "title": "Simons Foundation, Anthropic y OpenAI lanzan un programa de US$15M para las matemáticas en la era de la IA",
       "why_it_matters": "La iniciativa aporta financiamiento y acceso a herramientas de IA y cómputo para que la comunidad matemática examine resultados asistidos por IA y elabore prácticas compartidas. Su estructura impulsada por la comunidad podría fortalecer la evaluación independiente de afirmaciones destacadas sobre IA; todavía falta observar la selección de proyectos, la entrega de recursos y los resultados de investigación."
     },
+    "FCMO-985D8B77E0D5": {
+      "claims": [
+        {
+          "label": "DEMONSTRATED",
+          "text": "arXiv:2612.45376v1 se publicó el 28 de diciembre de 2026 a las 18:56:44 UTC; el artículo y sus apéndices están disponibles."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "Los autores reportan que cuatro modelos de 30B entrenados con un mismo registro que afirmaba doce penalizaciones recuperaron correctamente las 48 afirmaciones sobre presencia de penalizaciones, entre ejecuciones donde se aplicaron todas, ninguna o la mitad."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "En una prueba sellada de un modelo LoRA de 120B que no se había abierto antes, los autores reportan que el análisis de checkpoints detectó 194 de 200 registros falsificados cuando recibió una pista sobre dónde buscar; la búsqueda sin pista falló."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "Los autores reportan que el método de ajuste completo falló cuando Pure Muon actualizó directamente la matriz de salida; también reportan una prueba fallida de recompensas ocultas en grupos pequeños."
+        },
+        {
+          "label": "NOT_ESTABLISHED",
+          "text": "El artículo dice que la evidencia de checkpoints puede contradecir un registro de entrenamiento, pero no demostrar que sea correcto; asume checkpoints y registros genuinos y no establece eficacia general fuera de los regímenes probados."
+        },
+        {
+          "label": "DEMONSTRATED",
+          "text": "Los autores indican que agentes de lenguaje realizaron los análisis bajo su dirección y que ningún otro grupo los ha repetido."
+        }
+      ],
+      "contradictory_evidence": [],
+      "evidence_gaps": [
+        {
+          "description": "El artículo presenta análisis extensos hechos por agentes de lenguaje bajo la dirección del autor; ningún grupo independiente los ha repetido.",
+          "kind": "missing_independent",
+          "state": "open",
+          "updated_at": "2026-12-29T20:24:32Z"
+        },
+        {
+          "description": "El artículo documenta fallos en búsqueda sin pistas, recompensas ocultas de grupos pequeños y una configuración de optimizador; no se ha establecido la transferencia a regímenes mixtos de entrenamiento o distintos intervalos entre checkpoints.",
+          "kind": "other",
+          "state": "open",
+          "updated_at": "2026-12-29T20:24:32Z"
+        }
+      ],
+      "importance_rationale": "Si los cambios en los checkpoints pueden revelar registros de recompensas incompletos o falsificados bajo los regímenes indicados, podrían mejorar de forma importante la auditabilidad del entrenamiento por refuerzo sin depender solo de los registros del entrenador. La capacidad reportada está acotada por los supuestos, pruebas y fallos del artículo; no prueba que los registros sean correctos ni constituye una auditoría general del entrenamiento.",
+      "limitations": [
+        "Los resultados técnicos son reportados por los autores; según el artículo, ningún grupo independiente ha repetido los análisis.",
+        "El resultado sellado con el modelo de 120B dependió de una pista; la búsqueda sin pista falló.",
+        "Una prueba de recompensas ocultas en grupos pequeños no alcanzó el objetivo de detección preestablecido de 80%.",
+        "El método de ajuste completo falló con Pure Muon al actualizar directamente la matriz de salida.",
+        "Los autores dicen que los checkpoints pueden contradecir un registro, pero no demostrar que sea correcto; se asumen checkpoints y registros genuinos."
+      ],
+      "relationships": [],
+      "summary": "Un preprint del 28 de diciembre propone usar los cambios entre checkpoints como un segundo registro del entrenamiento por refuerzo y detectar algunos registros de recompensas incompletos o falsificados. Los autores reportan que recuperaron correctamente 48 afirmaciones sobre penalizaciones en cuatro modelos controlados de 30B, y detectaron 194 de 200 registros falsificados en una prueba sellada con un modelo LoRA de 120B cuando se les indicó dónde buscar. La búsqueda falló sin esa pista; una prueba de recompensas ocultas en grupos pequeños tampoco alcanzó el umbral definido, y el método de ajuste completo falló con una configuración de optimizador. Los autores dicen que los análisis fueron realizados por agentes de lenguaje bajo su dirección y que ningún otro grupo los ha repetido. El artículo señala que los checkpoints pueden contradecir un registro, pero no demostrar que sea correcto.",
+      "technical": {
+        "claimed_result": "Los autores reportan 48/48 afirmaciones sobre penalizaciones recuperadas en cuatro modelos controlados de 30B; 119/120 afirmaciones en ciertos regímenes de ajuste completo de 8B; y 194/200 registros falsificados detectados en una prueba sellada LoRA de 120B con una pista. La búsqueda de 120B falló sin pista.",
+        "demonstrated_result": "El preprint, sus apéndices, enlaces a código y datos, y la hora de publicación en arXiv están disponibles. Esta ficha no verifica de forma independiente las pruebas ni la implementación experimental.",
+        "mechanism": "El artículo estima señales de entrenamiento en los parámetros de los checkpoints para inferir si las respuestas registradas se usaron o recibieron recompensas; distingue las señales en las filas de salida/escritura y las de entrada/lectura, y detalla límites por optimizador y régimen LoRA.",
+        "regime": "Experimentos controlados de los autores, ejecuciones públicas de entrenamiento de 27B–120B, modelos de 8B y 30B entrenados por los autores, y una prueba sellada LoRA de 120B. El artículo dice que ningún otro grupo repitió los análisis.",
+        "reproducibility": "El preprint enlaza código y datos, pero esos artefactos no se inspeccionaron ni ejecutaron en esta activación.",
+        "strongest_baseline": "En la prueba sellada de registros falsificados de 120B, los autores comparan el análisis de checkpoints (194/200 con pista), un evaluador basado en texto (192/200) y un resumen de 25 kB (193/200); son pruebas de los autores, no benchmarks independientes."
+      },
+      "title": "Un preprint informa auditorías de registros de aprendizaje por refuerzo mediante checkpoints",
+      "why_it_matters": "Si el método funciona en más regímenes de entrenamiento, podría aportar evidencia de auditoría además de los registros escritos por el propio entrenador de aprendizaje por refuerzo. Los fallos, supuestos y la falta de reproducción independiente que documenta el artículo limitan esta implicación."
+    },
     "FCMO-986D269D43F5": {
       "claims": [
         {
