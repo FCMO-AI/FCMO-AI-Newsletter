@@ -10134,6 +10134,64 @@
       "title": "Un estudio controlado de Gemma 4 encuentra que las mejoras de negociación de modelos pequeños dependen de la tasa de aprendizaje",
       "why_it_matters": "El estudio muestra por qué las comparaciones de posentrenamiento en tareas de agentes necesitan tasas de aprendizaje ajustadas, varias semillas de entrenamiento y contrapartes diversas y adversariales: una tendencia de tamaño con tasa fija puede mezclar capacidad, arquitectura, cómputo y optimización, mientras que una recompensa agregada puede ocultar ganancias específicas de la familia del comprador. Sus resultados acotados ofrecen una referencia útil para diseñar evaluaciones de agentes negociadores, pero no demuestran que los modelos pequeños puedan reemplazar sistemas de frontera en compras o mercados."
     },
+    "FCMO-24A0D9362BE0": {
+      "claims": [
+        {
+          "label": "DEMONSTRATED",
+          "text": "arXiv registra la versión 1 de “Trading Off Autonomy and Learning with Adaptive LLM Cascades” como enviada el 28 de diciembre de 2026 y aceptada en ICLR 2027; el registro accesible contiene el artículo y sus apéndices."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "En flujos de tareas simulados y no estacionarios, los autores informan hasta 46.3% menos consultas al modelo docente que al usar siempre ese modelo. En el punto destacado S1, las ejecuciones con cuatro semillas promedian 46.2% menos consultas, con una brecha de exactitud de 2.2 puntos porcentuales."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "En comparaciones con rendimiento emparejado cerca de 90% de acuerdo, los autores informan tasas menores de consulta al modelo docente para su enrutador con destilación continua que para la línea base sin destilación, tanto en flujos equilibrados como con cambios de distribución. La métrica optimizada es el acuerdo con el docente, no la corrección establecida de forma independiente."
+        },
+        {
+          "label": "NOT_ESTABLISHED",
+          "text": "El artículo no establece que las reducciones informadas se transfieran a tráfico real, reduzcan el costo monetario o energético total ni produzcan un beneficio de privacidad medido. Tampoco establece corrección más allá de los conjuntos de datos probados y de la aproximación basada en el acuerdo con el docente."
+        }
+      ],
+      "contradictory_evidence": [],
+      "evidence_gaps": [
+        {
+          "description": "Los resultados de los autores en flujos simulados no se han reproducido de forma independiente y el código y la configuración enlazados no se auditaron en esta activación.",
+          "kind": "missing_independent",
+          "state": "open",
+          "updated_at": "2026-12-30T03:16:34Z"
+        },
+        {
+          "description": "La evaluación no establece efectos de ahorro ni privacidad en tráfico real; contar consultas al docente no equivale al costo monetario, energético o de exposición de datos total.",
+          "kind": "other",
+          "state": "open",
+          "updated_at": "2026-12-30T03:16:34Z"
+        }
+      ],
+      "importance_rationale": "Si la compensación informada por los autores se transfiere al servicio real, aprender continuamente un modelo estudiante local y dirigir consultas inciertas a un docente podría cambiar de forma sustancial el costo de inferencia y la exposición a servicios en la nube. La evidencia actual se limita a flujos de tareas simulados y métricas de acuerdo con el docente.",
+      "limitations": [
+        "La evaluación usa flujos de tareas no estacionarios simulados, no trazas de tráfico de un despliegue.",
+        "La reducción destacada de 46.2% en consultas al docente es un promedio de cuatro semillas en un punto específico, con una brecha de exactitud de 2.2 pp; el máximo “hasta” no es una tasa general de ahorro esperada.",
+        "La recompensa del enrutador y la evaluación se centran en el acuerdo con el docente; ese acuerdo no demuestra corrección.",
+        "En esta activación no se realizó reproducción independiente ni contabilidad integral de costos monetarios o energéticos o de efectos de privacidad.",
+        "El material suplementario informa una caída transitoria ocasional en las consultas al docente después de un cambio de tarea de Banking77 en 3 de 10 repeticiones; los autores la atribuyen a la similitud de los vectores de contexto e informan que se recupera tras 125–160 consultas."
+      ],
+      "relationships": [],
+      "summary": "Un artículo de arXiv del 28 de diciembre propone una cascada de modelos de lenguaje en línea que actualiza un enrutador de bandido contextual mientras destila un modelo docente más potente en un modelo estudiante local más pequeño. En flujos de tareas simulados y no estacionarios, los autores informan hasta 46.3% menos consultas al modelo docente que al usar siempre ese modelo; un resultado destacado promedia 46.2% menos consultas en cuatro semillas, con una brecha de exactitud de 2.2 puntos porcentuales. La comparación optimiza el acuerdo con el modelo docente, no la corrección independiente. No se establecen ahorros en tráfico real, beneficios de privacidad ni reproducción independiente.",
+      "technical": {
+        "claimed_result": "En flujos simulados y no estacionarios, los autores informan hasta 46.3% menos consultas al docente que al usarlo siempre; el resultado destacado de cuatro semillas promedia 46.2% menos consultas con una brecha de exactitud de 2.2 pp.",
+        "compute_or_cost": "Se informan reducciones en consultas al docente; el artículo revisado no establece el costo monetario o energético total ni los costos locales de entrenamiento e inferencia.",
+        "demonstrated_result": "El artículo y el material suplementario están disponibles en arXiv. Esto confirma la publicación y la evaluación descrita por sus autores, no una validación independiente de los resultados.",
+        "implementation_status": "Artículo de investigación con un repositorio enlazado por los autores; esta activación no auditó una revisión fijada del código ni reprodujo los resultados de forma independiente.",
+        "mechanism": "Un enrutador LinUCB de bandido contextual en línea decide si consulta a un modelo docente; cada consulta aporta una señal de comparación y una demostración que se usa para la autode­stilación continua del modelo estudiante.",
+        "novelty": "Los autores combinan un enrutador evolutivo con destilación en línea del estudiante para que ambos se adapten conjuntamente en flujos simulados no estacionarios.",
+        "regime": "Flujos de tareas simulados, equilibrados y con cambios, con un modelo estudiante local pequeño y un docente de caja negra; las comparaciones de rendimiento emparejado usan cuatro semillas. No se evalúa tráfico real de despliegue.",
+        "reproducibility": "El preprint enlaza código e informa promedios y desviaciones estándar de cuatro semillas para comparaciones emparejadas; en esta activación no se hizo una nueva ejecución ni auditoría del código.",
+        "strongest_baseline": "El docente usado en todas las consultas para la reducción destacada; las líneas base emparejadas sin destilación y con otros enrutadores para las comparaciones controladas de tasa de consulta."
+      },
+      "title": "Un artículo informa que las cascadas adaptativas de modelos de lenguaje reducen las consultas al modelo docente en tareas simuladas con cambios",
+      "why_it_matters": "Las consultas a modelos en la nube pueden implicar costos recurrentes y exponer contenido de consultas a un proveedor externo. Este artículo prueba un mecanismo para que un modelo local aprenda mientras un enrutador decide cuándo recurrir a un modelo docente más potente. Los resultados informados provienen de flujos simulados y comparan el acuerdo con el docente; siguen sin demostrarse los ahorros en despliegue, los efectos de privacidad y la transferencia de corrección."
+    },
     "FCMO-251341857E08": {
       "claims": [
         {
@@ -15631,6 +15689,74 @@
       },
       "title": "Sudáfrica anuncia un plan nacional de IA a 90 días y fondos propuestos para empresas emergentes",
       "why_it_matters": "Si se ejecutan, el plan y los fondos podrían cambiar el acceso al capital inicial y al cómputo para empresas emergentes sudafricanas de IA y tecnología, y orientar prioridades nacionales de capacidad y salvaguardas. Las fuentes muestran intención política y un proceso anunciado, no apoyo financiado u operativo."
+    },
+    "FCMO-38C54ED516E3": {
+      "claims": [
+        {
+          "label": "DEMONSTRATED",
+          "text": "arXiv registra el envío de la versión 1 del artículo el 28 de diciembre de 2026 a las 18:23:32 UTC; el HTML accesible contiene el artículo y sus apéndices."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "En 286 primeras intenciones emparejadas de los estudios controlados de los autores, la barrera tipo ToolGuard tuvo una proporción de autorizaciones inseguras 13.3 puntos porcentuales mayor que AgentBounds (IC del 95%: 7.6–19.6 puntos porcentuales)."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "En una comparación en vivo de 144 sesiones de atención al cliente, hubo sesiones con reembolsos no autorizados en 9/144 con la barrera tipo ToolGuard y en 0/144 con AgentBounds (interpretación de política registrada); una lectura alternativa de la política cambió el resultado a 9/144 frente a 1/144."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "Una barrera estricta con acceso a la misma evidencia obtenida de forma independiente igualó la seguridad observada de AgentBounds en las comparaciones reportadas. Los autores interpretan que la diferencia provino principalmente del acceso a la evidencia y no de la regla de decisión de tres estados."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "La brecha por selección de evidencia no volvió a aparecer en la evaluación de cancelaciones aéreas de tau-squared-bench; los autores tampoco establecieron una ventaja de seguridad en vivo frente a la barrera estricta con la misma evidencia."
+        },
+        {
+          "label": "NOT_ESTABLISHED",
+          "text": "El artículo no demuestra que el efecto de seguridad reportado se transfiera a agentes en producción, a otros regímenes de vinculación entre tareas y recursos, ni a barreras de autorización implementadas de forma independiente."
+        }
+      ],
+      "contradictory_evidence": [],
+      "evidence_gaps": [
+        {
+          "description": "En esta activación no se reprodujeron ni auditaron de forma independiente las comparaciones de atención al cliente ni la implementación a nivel de código.",
+          "kind": "missing_independent",
+          "state": "open",
+          "updated_at": "2026-12-30T02:25:20Z"
+        },
+        {
+          "description": "El estudio no establece transferencia a sistemas de producción, a otros regímenes de vinculación entre tareas y recursos ni una resolución humana eficaz de los casos escalados.",
+          "kind": "other",
+          "state": "open",
+          "updated_at": "2026-12-30T02:25:20Z"
+        }
+      ],
+      "importance_rationale": "Si la brecha medida por selección de evidencia se extendiera más allá de este entorno controlado de atención al cliente, podría cambiar el diseño de autorización en tiempo de ejecución para herramientas de agentes con consecuencias. La evidencia actual se limita a experimentos de los autores y muestra un resultado negativo de transferencia en las tareas aéreas evaluadas.",
+      "limitations": [
+        "El entorno principal de atención al cliente Nova es sintético; sus políticas, registros y etiquetas de referencia están controlados por los investigadores.",
+        "La comparación de prevención en vivo comprende 144 sesiones por barrera en un escenario con evidencia contradictoria; la interpretación alternativa de la política da una ejecución no autorizada con AgentBounds en lugar de cero.",
+        "La comparación agrupada de 286 intenciones en modo de observación combina varios estudios y no representa despliegues independientes.",
+        "El efecto de selección de evidencia no volvió a aparecer en las tareas evaluadas de tau-squared-bench. El estudio identifica una limitación para vincular la tarea con el recurso correcto.",
+        "El artículo no establece una ventaja de seguridad en vivo frente a la barrera estricta con la misma evidencia. En el estudio de generalización tampoco se estableció la no inferioridad del servicio legítimo frente a esa barrera.",
+        "Las decisiones escaladas no fueron resueltas por revisores humanos reales; no se demostró un proceso eficaz de revisión asistida por personas.",
+        "Esta revisión no realizó una reproducción independiente ni una auditoría de implementación."
+      ],
+      "relationships": [],
+      "summary": "Un artículo de arXiv del 28 de diciembre estudia barreras de tiempo de ejecución para llamadas sensibles de herramientas por agentes. En un entorno sintético de atención al cliente, los autores reportan que una barrera que dependía de la evidencia presentada por el agente permitió más reembolsos no autorizados que otra que recuperaba los registros de autorización de forma independiente. En una comparación en vivo de 144 sesiones, hubo reembolsos no autorizados en 9/144 sesiones con una barrera tipo ToolGuard y en 0/144 con AgentBounds; una interpretación alternativa de la política dio 1/144. El artículo señala que una barrera estricta con la misma evidencia completa igualó la seguridad observada de AgentBounds, lo que apunta al acceso a la evidencia como fuente principal de la diferencia. Son resultados reportados por los autores, no una evaluación independiente ni de despliegue en campo.",
+      "technical": {
+        "claimed_result": "Los autores reportan una diferencia agrupada de 13.3 puntos porcentuales en autorizaciones inseguras en 286 primeras intenciones emparejadas y una comparación en vivo de 9/144 frente a 0/144 sesiones con reembolsos no autorizados frente a una barrera tipo ToolGuard (1/144 bajo una lectura alternativa de la política).",
+        "compute_or_cost": "Los autores reportan latencia de barrera y recuperación de evidencia en milisegundos en bancos de prueba locales. No evalúan latencia de red más allá de loopback, uso de CPU/memoria, rendimiento ni escalabilidad. El costo de escalamiento y revisión humana sigue sin resolverse.",
+        "demonstrated_result": "El registro de arXiv contiene el artículo y sus métodos y resultados. Esto confirma la publicación y el diseño experimental reportado por los autores, no la corrección independiente de los hallazgos.",
+        "implementation_status": "Artículo de investigación; no se estableció una auditoría independiente de implementación ni un despliegue de producción.",
+        "mechanism": "Una barrera de tiempo de ejecución sin LLM recupera de forma independiente los registros pertinentes para autorizar una acción, los compara con la evidencia presentada por el agente, evalúa una política condicionada por la tarea con un estado no resuelto y bloquea o escala la llamada antes de que se ejecute.",
+        "novelty": "El artículo separa empíricamente el acceso a la evidencia de la lógica de decisión mediante comparaciones de barreras en modo de observación y una comparación estricta con la misma evidencia; los autores señalan antecedentes para la recuperación independiente y el veredicto no resuelto.",
+        "regime": "Entorno sintético Nova de atención al cliente y reembolsos; modelos de pesos abiertos Qwen2.5-3B y Hermes-3. La comparación más sólida de prevención en vivo usa Qwen2.5-3B con registros contradictorios. La prueba externa en tau-squared-bench cubre 29 tareas de cancelación aérea con Hermes-3 y no reprodujo la brecha por selección de evidencia.",
+        "reproducibility": "El artículo describe un protocolo detallado y un prerregistro interno. Esta activación no realizó una reproducción independiente ni confirmó la disponibilidad pública de código o datos de repetición.",
+        "strongest_baseline": "Para la comparación principal se usó una barrera tipo ToolGuard reimplementada que dependía de la evidencia seleccionada por el agente. Una barrera estricta con la misma información recibe todos los registros pertinentes e igualó la seguridad observada en comparaciones de modo de observación. El artículo no establece ventaja de seguridad en vivo frente a esa barrera estricta."
+      },
+      "title": "Un artículo informa que recuperar evidencia de forma independiente redujo acciones no autorizadas de agentes en una prueba controlada de atención al cliente",
+      "why_it_matters": "El artículo aísla un posible modo de fallo de la seguridad en tiempo de ejecución: una comprobación de política correcta aún podría permitir una acción si el agente decide qué registros puede ver la barrera. Si el efecto reportado se generaliza, la autorización en tiempo de ejecución podría necesitar una vista independiente del estado pertinente de la aplicación. El estudio no demuestra transferencia fuera de su entorno controlado."
     },
     "FCMO-38F18BD9F284": {
       "claims": [
