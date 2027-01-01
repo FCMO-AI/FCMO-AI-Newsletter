@@ -66974,6 +66974,64 @@
       "title": "Google DeepMind informa de un flujo de Antigravity guiado por personas para buscar candidatas a péptidos antimicrobianos",
       "why_it_matters": "El descubrimiento temprano de antimicrobianos puede requerir herramientas fragmentadas para secuencias, estructuras, genómica y literatura. Si se validara de forma independiente, un agente que coordinara estos pasos bajo guía humana podría ayudar a priorizar candidatas para experimentos. La publicación muestra un ejemplo y dice que la validación de laboratorio está pendiente; no ofrece una comparación independiente de tiempo, rendimiento de candidatas, actividad biológica ni valor clínico posterior."
     },
+    "FCMO-FE870C154775": {
+      "claims": [
+        {
+          "label": "DEMONSTRATED",
+          "text": "El artículo presenta EarliestBlame, que usa ejecuciones de herramientas reproducidas para generar supervisión separada: preservar una vía de finalización basada solo en agregados y recuperarse cuando el acceso sensible llega a ser necesario."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "En 173 tareas sintéticas de flujo de trabajo y tres semillas de entrenamiento, los autores informan que la finalización sin acceso evitable a registros cambió +9.8 puntos porcentuales para Qwen2.5-14B y -1.2 puntos para Ministral-3-8B frente al aprendizaje de preferencias de trayectorias; el intervalo de Ministral cruza cero."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "En 41 tareas sintéticas de cierre, los autores informan que EarliestBlame redujo a cero los casos de pérdida prematura de la fuente para ambos modelos entrenados; para Ministral, el acceso total a registros no bajó porque los accesos restantes ocurrieron después de contar con evidencia agregada suficiente."
+        },
+        {
+          "label": "NOT_ESTABLISHED",
+          "text": "Esta revisión no establece una reproducción independiente, la generalización más allá de los flujos de trabajo sintéticos del artículo ni efectos en despliegues de agentes en producción."
+        },
+        {
+          "label": "CLAIMED",
+          "text": "Los autores señalan que una regla consciente del formato de la tarea, que usa herramientas públicas, resolvió las 308 tareas; indican que harían falta historiales donde se invierta el orden preferido para probar razonamiento sobre dependencias arbitrarias."
+        }
+      ],
+      "contradictory_evidence": [],
+      "evidence_gaps": [
+        {
+          "description": "Los resultados de los modelos entrenados que informa el artículo no se han reproducido de forma independiente.",
+          "kind": "reproduction_missing",
+          "state": "open"
+        },
+        {
+          "description": "La transferencia a flujos de trabajo de agentes reales en producción y a entornos de herramientas más amplios no queda establecida por el conjunto sintético de tareas.",
+          "kind": "other",
+          "state": "open"
+        }
+      ],
+      "importance_rationale": "Si los resultados acotados se sostienen, atribuir una exposición evitable de datos sensibles a la acción anterior que eliminó una vía basada solo en agregados podría mejorar el entrenamiento y la evaluación de agentes que usan herramientas para conductas de mínimo privilegio. La puntuación refleja esa consecuencia de diseño, no la veracidad ni la generalidad de los resultados informados por los autores.",
+      "limitations": [
+        "Las tareas son flujos sintéticos con funciones de herramientas explícitas y un certificado de disponibilidad de fuentes; el artículo no establece el comportamiento en entornos reales de producción.",
+        "El conjunto de evaluación estuvo visible durante el desarrollo iterativo del método y las familias de tareas comparten plantillas; los intervalos de incertidumbre informados describen tareas muestreadas dentro de este conjunto.",
+        "La comparación de modelos entrenados es mixta: Qwen2.5-14B mejora, mientras que la diferencia general de Ministral-3-8B es ligeramente negativa y su intervalo cruza cero.",
+        "Los resultados y el análisis son informados por los autores; esta revisión no realizó una reproducción independiente.",
+        "Los autores informan que una regla consciente del formato de la tarea y basada en herramientas públicas resolvió las 308 tareas; por ello, no se establece si la conducta aprendida refleja una convención de orden propia del formato o razonamiento sobre dependencias arbitrarias."
+      ],
+      "relationships": [],
+      "summary": "Un artículo de arXiv del 31 de diciembre presenta EarliestBlame, un método de entrenamiento que distingue una acción previa que destruye una vía de finalización basada solo en agregados de una lectura posterior necesaria para recuperarse. En 173 tareas sintéticas de flujo de trabajo y tres semillas de entrenamiento, los autores informan un cambio de +9.8 puntos porcentuales en la finalización sin acceso evitable a registros frente al aprendizaje de preferencias de trayectorias para Qwen2.5-14B, pero de -1.2 puntos para Ministral-3-8B; el intervalo de este último cruza cero. El artículo también informa menos cierres prematuros, mientras que la entrega cuando el acceso es necesario y los resultados por subgrupo varían. Son resultados informados por los autores, no evidencia independiente de conducta de mínimo privilegio en producción.",
+      "technical": {
+        "claimed_result": "El artículo informa un cambio de +9.8 pp en la finalización conjunta sin acceso evitable frente al aprendizaje de preferencias de trayectorias para Qwen2.5-14B, frente a -1.2 pp para Ministral-3-8B (intervalo del 95% [-5.59, 3.47]). En 41 tareas de cierre, informa eliminar eventos de pérdida prematura de la fuente para ambos modelos; Ministral mantuvo 14 accesos a registros con ambos métodos por razones probatorias distintas.",
+        "demonstrated_result": "El artículo de arXiv, la hora de envío, la descripción del método y el diseño experimental informado pueden inspeccionarse directamente. Los tamaños de efecto conductuales siguen siendo afirmaciones de los autores.",
+        "implementation_status": "El artículo describe tareas ejecutables basadas en SQLite y procedimientos de entrenamiento y evaluación. Esta activación examinó el artículo, pero no ejecutó su código ni reprodujo los resultados de forma independiente.",
+        "mechanism": "Un docente fuera de línea reproduce los historiales de herramientas, sigue si la evidencia agregada válida aún permite cumplir las obligaciones sin acceder a registros individuales y crea preferencias separadas para evitar la acción que destruye esa vía y para usar una lectura de recuperación posterior cuando el acceso sí es necesario. El modelo desplegado actúa sin el docente.",
+        "regime": "Los experimentos informados por los autores usan PrivEx v2.1, con 308 solicitudes sintéticas respaldadas por espacios de trabajo SQLite ejecutables. El entrenamiento usó tareas de recursos humanos, finanzas y educación; la evaluación incluyó además familias de operaciones en la nube y servicios jurídicos. La comparación principal de modelos entrenados cubre 173 tareas, dos familias de modelos y tres semillas de entrenamiento.",
+        "reproducibility": "No se reprodujo de forma independiente en esta activación. El artículo señala la estructura compartida entre familias de tareas, la visibilidad del conjunto durante el desarrollo iterativo y los efectos dependientes del modelo.",
+        "strongest_baseline": "Aprendizaje de preferencias de trayectorias entrenado con la misma fuente de datos específica de cada modelo y comparado en el mismo conjunto de tareas; algunos análisis también incluyen controles de revisión en tiempo de ejecución de una sola ejecución."
+      },
+      "title": "EarliestBlame informa menos accesos evitables a registros sensibles en flujos de trabajo sintéticos con agentes",
+      "why_it_matters": "Los agentes que usan herramientas pueden crear la necesidad de acceder a datos sensibles al ejecutar acciones autorizadas en un orden inadecuado. Si la distinción informada entre evitar esa pérdida y aprender una recuperación válida se generaliza, el entrenamiento y la evaluación de agentes podrían separar mejor la exposición evitable del acceso necesario. El artículo informa resultados mixtos entre dos modelos entrenados, por lo que no demuestra una mejora general."
+    },
     "FCMO-FE8CE262CDAC": {
       "claims": [
         {
